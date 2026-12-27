@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How much of your life will your phone take?
+</title>
+</head>
+
+<body>
+    <h1>When did you last pick up your phone for 'just 5 minutes' and lose an hour?</h1>
+    <p  class="para">We all think our screen time is just a few hours, and somehow <i>productive</i> but it isn't true... Let's see how much you'll waste your time on your phone screen over years:</p>
+
+    <label class="lab" for="hours">Average daily screen time: </label>
+    <input type="range" min="0" max="24" value="4" class='slider' id="hours">
+    <p><label id='hourslabel' class="highlight">4</label> hours daily</p>
+
+    <div class="counts">
+        <input type="range" min="0" max="80" value="60" class="slider" id="yearsinput">
+        <h2>Over <label class='highlight' id='yearslabel'>60</label> years, it's </h2>
+        <p><label id="months" class="highlight">120</label> months</p>
+        <p><label id="years" class="highlight">10.0</label> years</p>
+        <p><label id="total" class="highlight">87,600</label> hours</p>
+    </div>
+
+    <section>
+        <h2>Why does it feel so much bigger in years?</h2>
+        <p>What was your first thought after you saw that number? How can it be this much when it's just a few hours everyday? it's the same time, just added up. </p>
+        <p>Now think of what you could have done in that much time, think of something you care about and what you would have learned in that much time! 
+            If I am wasting 4 hours daily on phone, over 60 years it's 10 whole years wasted and I could have learned a few new languages, built a very cool project, or might have had my own company instead of just doomscrolling...</p>
+    </section>
+
+    <section>
+        <h2>Let's trade just an hour daily</h2>
+        <p>Now think of just 1 hour less daily on your screen and doing something productive in that 1 hour. Same example: 4 hours daily over 60 years but if I just trade 1 hour from that 4 hours, it's 7.5 years over 60 years, thats 2.5 years, or 21,900 hours, back!! You could finish that project which you have been postponing for the last 2 weeks and could score more on your math test just by trading 1 hour from your daily average screen time...</p>
+    </section>
+
+    <section>
+        <h2>So, what will you do with your hour?</h2>
+        <p>
+            Phones aren't the enemy, but wasting time on them is just something we would eventually regret. So why don't we just spend less on phones and more on our productive things which we have to do? Start tonight, keep your phone aside and work on something new, or just resume what you left behind, let's make and ship cool projects!
+        </p>
+    </section>
+
+    <button id="trade">Trade 1 hour</button>
+    <p id="saved" class="highlight"></p>
+
+    <br><br>
+<style>
+    h1 {
+        margin-bottom: 10px;
+        max-width: 600px;
+    }
+
+    .para {
+        max-width: 600px;
+        font-size: 18px;
+    }
+ 
+    .lab {
+        margin-top: 50px;
+    }
+    section {
+        max-width: 600px; 
+        line-height: 1.6; 
+        font-size: 18px; 
+    }
+    
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        flex-direction: column;
+    }
+    .slider {
+        width: 50%;
+    }
+    .highlight {
+        font-weight: bold;
+        font-size: 30px;
+    }
+    .counts {
+        margin-top: 30px;
+        width: 70%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        background-color: beige;
+        padding: 35px;
+        border-radius: 35px;
+        border: 1px solid black;
+    }
+
+    .counts p {
+        margin-bottom: 0;
+    }
+
+    #trade {
+        width: 200px;
+        height: 50px;
+        border-radius: 500px;
+        background-color: bisque;
+        border: 1px solid black;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    #trade:hover {
+        height: 55px;
+    }
+</style>
+<script>
+    hours = document.getElementById("hours");
+    yearsinput = document.getElementById('yearsinput');
+    hourslabel = document.getElementById("hourslabel");
+    yearslabel = document.getElementById('yearslabel');
+    tradeBtn = document.getElementById('trade');
+
+    months = document.getElementById("months");
+    years = document.getElementById("years");
+    total = document.getElementById("total");
+
+    hours.addEventListener("input", (event) => {
+        hourslabel.textContent = hours.value;
+        yearslabel.textContent = yearsinput.value;
+        const y = Number(yearsinput.value);
+        const h = Number(hours.value);
+        const yrs = h / 24 * y;
+
+        total.textContent = (h*365*y).toLocaleString();
+        months.textContent = Math.round(yrs * 12);
+        years.textContent = yrs.toFixed(1);
+    });
+
+    yearsinput.addEventListener("input", (event) => {
+        hourslabel.textContent = hours.value;
+        yearslabel.textContent = yearsinput.value;
+        const y = Number(yearsinput.value);
+        const h = Number(hours.value);
+        const yrs = h / 24 * y;
+
+        total.textContent = (h*365*y).toLocaleString();
+        months.textContent = Math.round(yrs * 12);
+        years.textContent = yrs.toFixed(1);
+    });
+
+    tradeBtn.addEventListener("click", (event) => {
+        const h = Number(hours.value);
+        if (h === 0) return;
+
+        hours.value = h - 1;
+        hours.dispatchEvent(new Event("input"));
+
+        const gained = Number(yearsinput.value) / 24;
+        document.getElementById('saved').textContent = "You got " + gained.toFixed(1) + " years back!";
+    });
+</script>
+</body>
+</html>
